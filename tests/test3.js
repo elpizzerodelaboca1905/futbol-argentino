@@ -1,0 +1,12 @@
+const fs=require('fs');
+const code=['data.js','data2.js','engine.js'].map(f=>fs.readFileSync('src/'+f,'utf8')).join('\n');
+const m={exports:{}}; new Function('module',code)(m); const {E,DATA}=m.exports;
+const b=E.baseScenario(); E.init({clubs:b.clubs, hist:DATA.HIST}); const U=E.U;
+const cnt={}; b.scenario.divs.forEach(d=>cnt[d.id]=E.clubsOf(b.scenario,d.id).length); console.log(cnt);
+console.log('zonas psur', b.scenario.regs.r_psur.groups.map(g=>g.length).join(','), 'pat', b.scenario.regs.r_pat.groups.length);
+const c=b.clubs; console.log(c['colon'].afil, c['talleres'].afil, c['camioneros'].afil, c['crucero-del-norte'].afil, c['laboulaye']?1:0, c['general-mitre-sarandi'].name);
+const scn=U.clone(b.scenario); const t=U.clone(E.templates().tpl_cwc25); delete t.tpl; t.first=2026; E.applyOp(scn,{op:'comp_add',comp:t});
+console.log('valid', E.validateComp(scn,t));
+const dup=U.clone(scn); dup.regs.lpf.groups[0].push('river-plate'); console.log(E.validateWorld(dup).filter(x=>/duplicada/.test(x.msg)).map(x=>x.msg));
+const save=E.newCareer(scn,'boca-juniors'); let n=0; while(save.phase!=='end'&&n++<300) E.playFecha(save,{});
+const ed=save.eds['cwc25@2026']; console.log('cwc25', ed.done, ed.champ, ed.st.grp.groups[2].join(','));

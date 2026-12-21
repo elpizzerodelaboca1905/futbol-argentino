@@ -1,0 +1,22 @@
+const {JSDOM}=require('jsdom');const fs=require('fs');
+const html=fs.readFileSync('site/index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://x.test/',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.fetch=f=>Promise.resolve({ok:true,json:()=>Promise.resolve(JSON.parse(fs.readFileSync('site/'+f,'utf8')))});}});
+const w=dom.window,d=w.document,errs=[];w.addEventListener('error',e=>errs.push(e.message));
+const click=sel=>{const el=d.querySelector(sel); if(!el) throw new Error('no '+sel); el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));};
+const txt=()=>d.querySelector('#app').textContent.replace(/\s+/g,' ');
+setTimeout(()=>{ click('[data-a=go][data-v=map]'); setTimeout(()=>{ try{
+ console.log('PAIS', txt().slice(0,300)); fs.writeFileSync('/tmp/pais.svg', d.querySelector('#app svg').outerHTML.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="700" height="900"').replace(/var\(--card\)/g,'#eef'));
+ click('[data-a=mapProv][data-p="14"]'); console.log('CBA', txt().slice(0,400));
+ click('[data-a=mapDept][data-d="14084"]'); console.log('LAB', txt().match(/Presidente Roque Sáenz Peña.{0,600}/)[0]);
+ fs.writeFileSync('/tmp/cba.svg', d.querySelector('#app svg').outerHTML.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900"').replace(/var\(--[a-z]+\)/g,'#eef'));
+ click('[data-a=mapMode][data-v=liga]'); console.log('LIGAS', txt().match(/Ligas regionales.{0,500}/)[0]);
+ fs.writeFileSync('/tmp/cba_liga.svg', d.querySelector('#app svg').outerHTML.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900"').replace(/var\(--[a-z]+\)/g,'#eef'));
+ const b=[...d.querySelectorAll('[data-a=mapLiga]')].find(x=>/Laboulaye/.test(x.textContent)); b.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); console.log('LIGA LAB', txt().match(/Liga Regional de Fútbol de Laboulaye.{0,500}/)[0]);
+ d.querySelector('#mapq').value='Sarandí'; click('[data-a=mapSearch]'); console.log('BUSCA', txt().match(/Arsenal.{0,120}/)?.[0]);
+ click('[data-a=mapGo]'); console.log('GO', txt().slice(0,250));
+ fs.writeFileSync('/tmp/gba.svg', d.querySelector('#app svg').outerHTML.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700"').replace(/var\(--[a-z]+\)/g,'#eef'));
+ click('[data-a=mapBack]'); click('[data-a=mapProv][data-p="02"]'); console.log('CABA', txt().slice(0,200));
+ click('[data-a=mapDept][data-d="02028"]'); const p=[...d.querySelectorAll('[data-a=mapPick]')][0]; p.dispatchEvent(new w.MouseEvent('click',{bubbles:true})); console.log('PICK', txt().slice(-160));
+ click('[data-a=go][data-v=db]'); click('[data-a=dbTab][data-v=clubs]'); console.log('CAT', d.querySelectorAll('#dblist .club').length, Object.keys(w.eval('1'))?'':'');
+ console.log('ERR',errs);
+ }catch(e){console.log('FAIL',e.stack,errs)} },600); },400);

@@ -1,0 +1,125 @@
+INSTRUCCIONES Y FUENTES PARA CLAUDE — JUEGO DE FÚTBOL
+
+Adjuntá este archivo a la conversación del juego junto con los CSV que tengas disponibles.
+
+Mensaje para Claude
+Ampliá el juego existente con las ocho regiones y sus ligas locales. Importá los CSV que adjunto y usá las fuentes de este archivo para completar las divisiones de 2026 y las competiciones internacionales. Separá afiliación, liga de origen y participación por temporada. Conservá una sola identidad por club y registrá las fuentes. Verificá los clubes contra los fixtures de la edición y marcá qué datos siguen pendientes.
+
+Enlaces directos por división
+Estos directorios sirven para identificar clubes y fichas. Para fijar una edición, contrastar siempre con su fixture o reglamento.
+
+Primera División
+  https://www.futbolinterior.com.ar/escudos/ppal/afa.php?afadiv=1
+Primera Nacional
+  https://www.futbolinterior.com.ar/escudos/ppal/afa.php?afadiv=2
+Primera B
+  https://www.futbolinterior.com.ar/escudos/ppal/afa.php?afadiv=3
+Primera C
+  https://www.futbolinterior.com.ar/escudos/ppal/afa.php?afadiv=5
+Torneo Promocional Amateur
+  https://www.futbolinterior.com.ar/escudos/ppal/afa.php?afadiv=7
+Federal A
+  https://www.futbolinterior.com.ar/escudos/ppal/afa.php?afadiv=4
+Regional Federal Amateur
+  https://www.futbolinterior.com.ar/escudos/ppal/afa.php?afadiv=8
+Torneo Argentino del Interior desde 2027
+  https://www.futbolinterior.com.ar/escudos/ppal/afa.php?afadiv=6
+
+Reglamentos AFA por temporada
+  https://www.afa.com.ar/7680/reglaments/reglamento-general?s=1
+
+Fuentes del Consejo Federal
+  https://www.afa.com.ar/11171/reglaments/consejo-federal?s=5
+
+
+LIGAS REGIONALES ARGENTINAS PARA EL MODO CARRERA
+
+Relevamiento consultado el 20 de diciembre de 2026. Incluye clubes de ligas locales aunque no hayan disputado el Torneo Regional Federal Amateur. La afiliación, la pertenencia a una liga y la clasificación al Regional se importan como tres datos distintos.
+
+ARCHIVOS
+
+- ligas_regionales_consejo_federal.csv — 271 fichas de liga del relevamiento, con sede, provincia, región, fuente de afiliación y cantidad de clubes registrados.
+- clubes_ligas_regionales_argentinas.csv — 4.683 vínculos club–liga, con nombre, localidad cuando consta, ficha, referencia de escudo y fuente. Hay 4.660 identificadores distintos de Fútbol Interior y 18 filas de fuentes complementarias que requieren conciliación de identidad. Un mismo club puede figurar en más de una liga.
+
+Los CSV usan coma y UTF‑8 con BOM. Vincular las tablas por liga_id. La provincia de los clubes es la de la sede de la liga. La localidad del club se conserva en una columna aparte. Un campo de escudo vacío se puede mostrar como iniciales. Los enlaces de imagen son referencias para identificar la versión del escudo.
+
+REGIONES Y COBERTURA DEL RELEVAMIENTO
+
+- Patagónica — Chubut, Neuquén, Río Negro, Santa Cruz y Tierra del Fuego — 30 — 548
+- Pampeana Sur — La Pampa y las ligas bonaerenses asignadas al sur — 34 — 469
+- Pampeana Norte — Ligas bonaerenses asignadas al norte — 32 — 491
+- Cuyo — Mendoza, San Juan y San Luis — 23 — 431
+- Centro — Catamarca, Córdoba, La Rioja y Santiago del Estero — 50 — 853
+- Norte — Jujuy, Salta y Tucumán — 19 — 355
+- Litoral Norte — Chaco, Corrientes, Formosa y Misiones — 38 — 689
+- Litoral Sur — Entre Ríos y Santa Fe — 40 — 789
+- Región por confirmar — Cinco fichas bonaerenses — 5 — 58
+- Total del relevamiento —  — 271 — 4.683
+
+Las 271 fichas son el resultado de recorrer el directorio provincial de Fútbol Interior y complementar los faltantes de Pilar y la Liga Costera. El directorio da una cobertura más amplia que la referencia de 234 ligas y más de 3.500 clubes. El acta de noviembre de 2026 ratifica las afiliaciones de Liga Pilarense y Liga Cuenca Carbonífera. El artículo que reproduce el despacho identifica a Pilar como la liga 235. Mantener el conteo como cobertura de esta extracción hasta conseguir un padrón nacional oficial con fecha de corte. Directorio provincial, ejemplo Córdoba <https://www.futbolinterior.com.ar/escudos/ppal/interior2.php?cod2=5> · Referencia de 234 ligas <https://es.wikipedia.org/wiki/Consejo_Federal_del_F%C3%BAtbol_Argentino> · Asamblea AFA 26/11/2026 <https://www.afa.com.ar/upload/2026/IMAGENES-LS/Noviembre/Boletin-Asamblea-Ordinaria-6982-%2826-11-2026%29.pdf#page=7> · Despacho de Pilar reproducido por Ascenso del Interior <https://ascensodelinterior.com.ar/noticias/36747/liga-n-235:-afiliacin-al-consejo-federal-de-la-liga-pilarense-de-ftbol,-con-asiento-en-pilar---buenos-aires/>
+
+Para Buenos Aires se usó el listado por liga del artículo 41 del reglamento de AFA. Las asignaciones complementarias de Pilar y Carmen de Areco se tomaron de una recopilación secundaria y se marcan en las fichas. General Villegas sigue el artículo 41 y conserva la discrepancia en observaciones. Art. 41, regionalización <https://assets1.afa.com.ar/Banners/Boletin-6586-Complementario-01-x-Reglamento-General-Consejo-Federal-1.pdf#page=16> · Recopilación por regiones <https://es.wikipedia.org/wiki/Ligas_regionales_de_f%C3%BAtbol_en_Argentina>
+
+CÓMO USAR LOS DATOS
+
+1. Importar las ligas y mostrar las ocho regiones en el selector. Conservar la marca de región pendiente en las cinco fichas correspondientes. Permitir que el usuario las ubique en su escenario personalizado sin cambiar el dato de origen.
+2. Importar los clubes con su ID de origen. Si una misma ficha de club aparece en distintas ligas, guardar una única identidad de club y los vínculos correspondientes. Revisar los nombres añadidos sin ID contra las fichas existentes antes de fusionarlos.
+3. Usar la columna de respaldo para mostrar qué afiliación figura en AFA y cuál está respaldada por el directorio. La columna de homologación tiene 91 coincidencias conservadoras de nombre y provincia con el listado publicado al 29 de julio de 2026. Un campo vacío indica que no se registró una coincidencia con ese método. Ligas y federaciones homologadas al 29/07/2026 <https://www.ascensodelinterior.com.ar/noticias/36342/listado-de-ligas-y-federaciones-homologadas-al-dia-29-de-julio-de-2026>
+4. Mantener clubes_regional_amateur_2026.csv como la inscripción al torneo nacional de 2026. En una carrera nueva, generar la clasificación a partir de las ligas locales y sus cupos editables. Verificar qué clubes disputan la primera división de cada liga antes de generar un fixture histórico. Las fichas de pertenencia no siempre especifican división ni temporada.
+5. Para controlar que la carga funciona, buscar Laboulaye → Liga Regional de Fútbol de Laboulaye. El archivo conserva los 14 afiliados que figuran en esa ficha, incluidos Huracán, San Martín y Central Córdoba. Ficha de Laboulaye <https://futbolinterior.com.ar/escudos/ppal/ampliga.php?cod=81>
+
+La extracción usa la sección «Clubes afiliados» del directorio y deja fuera sus secciones de desafiliados y desaparecidos. Las subsedes identificadas de Liga Rionegrina y Liga de Fútbol Norte se incorporaron a sus respectivas ligas principales, con la ficha de la subsede como fuente de cada vínculo. Para la Liga Costera se incorporaron ocho clubes relevados por una fuente local y se identificaron como participantes. Liga Costera, clubes relevados <https://pulsoenvivo.com/regional/buenos-aires/liga-costera-del-rio-de-la-plata>
+
+FUENTES Y DATOS PARA EL JUEGO DE FÚTBOL
+
+Consulta del 20 de diciembre de 2026. La carrera comienza con el fútbol masculino argentino de 2026. Las competiciones internacionales conservan su edición original, por ejemplo 2025, 2026 o 2026/27.
+
+ARCHIVOS PARA IMPORTAR
+
+- clubes_afiliados_directos_afa.csv — 90 — Clubes que Fútbol Interior lista como afiliados directos a AFA en sus dos páginas. Cada fila incluye localidad, ID y enlace a la ficha para contrastar la identidad y consultar el escudo. Es un directorio institucional secundario.
+- clubes_regional_amateur_2026.csv — 245 — Participantes del listado final de Ascenso del Interior, con región, provincia, localidad, liga o federación cuando la fuente las indica. Sirve para cargar una edición del Regional.
+- clubes_mundial_de_clubes_2025.csv — 32 — Participantes históricos con grupo, asociación y confederación. Sirve para probar el Mundial con clubes reales de las seis confederaciones.
+
+Los CSV están en UTF-8 con BOM y usan coma. Los tres archivos describen clases distintas de registros. Un club puede figurar en más de un archivo y conservar una única identidad. Los escudos quedan enlazados desde las fichas cuando están disponibles.
+
+El listado de lanzamiento de AFA informó 246 clubes para el Regional 2026. El reglamento reproducido por Ascenso del Interior y su listado final consignan 245. El CSV sigue ese listado final y conserva el enlace al origen. Si se cargan zonas o partidos, contrastar con el fixture y registrar cualquier diferencia. Los campos de ciudad o liga ausentes se dejaron vacíos cuando la fuente no los especifica. Lanzamiento de AFA <https://www.afa.com.ar/es/posts/torneo-regional-federal-amateur-2026> · Reglamento reproducido <https://ascensodelinterior.com.ar/noticias/36633/el-reglamento-oficial-del-torneo-regional-2026/> · Listado final <https://www.ascensodelinterior.com.ar/noticias/36571/listado-con-242-equipos-habilitados-para-disputar-el-torneo-regional-federal-amateur-2026/> · Fixture completo <https://www.ascensodelinterior.com.ar/noticias/36626/el-fixture-del-torneo-regional-2026/>
+
+ARGENTINA
+
+- Clubes de Primera División 2026 — Extraer las zonas del sorteo oficial y contrastar con el fixture de la edición. AFA, Apertura y Clausura 2026 <https://www.afa.com.ar/Torneos_Locales/posts/se-realizo-el-sorteo-de-la-liga-profesional-2026-ya-se-conocen-los-grupos-del-torneo-apertura-y-torneo-clausura>
+- Primera Nacional, Primera B, Primera C y Promocional Amateur — Empezar por los reglamentos y los fixtures anuales de AFA. Algunas nóminas vienen en las zonas del reglamento y otras en el fixture o boletines. Contrastar por temporada con las fichas del directorio. Reglamentos AFA <https://www.afa.com.ar/7680/reglaments/reglamento-general?s=1> · Promocional Amateur 2026 <https://assets1.afa.com.ar/2026/BOLETINES/Boletin-Especial-6896---Reglamento-del-Torneo-Promocional-Amateur-2026.pdf> · Fichas por división <https://www.futbolinterior.com.ar/escudos/ppal/afa.php?afadiv=1>
+- Afiliación directa — Cruzar el directorio de dos páginas con el estatuto y los boletines AFA para cambios de estatus. Conservar el ID de Fútbol Interior como identificador externo de la ficha. Directos, página 1 <https://www.futbolinterior.com.ar/escudos/ppal/afa.php?cod=a&id=1> · Directos, página 2 <https://www.futbolinterior.com.ar/escudos/ppal/afa.php?cod=a&id=1&pag=2> · Boletín AFA 6982 <https://www.afa.com.ar/upload/2026/IMAGENES-LS/Noviembre/Boletin-Asamblea-Ordinaria-6982-%2826-11-2026%29.pdf>
+- Federal A — Leer las zonas del reglamento y su fixture. Ascenso del Interior reproduce los nombres agrupados por zona. Consejo Federal, AFA <https://www.afa.com.ar/11171/reglaments/consejo-federal?s=5> · Federal A 2026, reglamento y zonas <https://www.ascensodelinterior.com.ar/noticias/35815/el-reglamento-oficial-del-torneo-federal-a-2026>
+- Regional Federal Amateur — Importar el CSV y cruzar con el fixture para asignar zona y partidos. La región no reemplaza a la zona. Listado final <https://www.ascensodelinterior.com.ar/noticias/36571/listado-con-242-equipos-habilitados-para-disputar-el-torneo-regional-federal-amateur-2026/> · Fixture <https://www.ascensodelinterior.com.ar/noticias/36626/el-fixture-del-torneo-regional-2026/>
+- Clubes de ligas locales y afiliación indirecta — Recorrer provincia → liga → club en Fútbol Interior. Confirmar la pertenencia al año elegido con la liga o federación. El directorio provincial también reúne ligas no afiliadas, clubes desafiliados y desaparecidos. Usar los boletines del Consejo Federal para corroborar a la liga y el listado de homologación como evidencia específica de esa edición. Fútbol Interior <https://futbolinterior.com.ar/> · Ejemplo de Córdoba <https://www.futbolinterior.com.ar/escudos/ppal/interior2.php?cod2=5> · Ejemplo de Laboulaye <https://futbolinterior.com.ar/escudos/ppal/ampliga.php?cod=81> · Homologadas al 29 de julio de 2026 <https://www.ascensodelinterior.com.ar/noticias/36342/listado-de-ligas-y-federaciones-homologadas-al-dia-29-de-julio-de-2026>
+- Torneo Argentino del Interior — Cargarlo como edición propia desde 2027. El boletín establece su lugar bajo el Federal A. Usar el listado periodístico como avance y verificar la nómina final antes de importarla como definitiva. Boletín AFA 6982 <https://www.afa.com.ar/upload/2026/IMAGENES-LS/Noviembre/Boletin-Asamblea-Ordinaria-6982-%2826-11-2026%29.pdf> · Listado provisional <https://ascensodelinterior.com.ar/noticias/36991/torneo-argentino-del-interior-2027%3A-listado-de-equipos-participantes-hasta-el-momento/>
+
+La afiliación es un dato institucional separado de la categoría. Primera y Primera Nacional pueden combinar afiliaciones distintas. En el Regional, usar la liga como pista y verificar antes de asignar indirecta, sobre todo si el club aparece en el padrón directo. Una liga homologada en una fecha y los clubes que efectivamente jugaron en una edición son conjuntos distintos.
+
+CLUBES INTERNACIONALES POR CONFEDERACIÓN
+
+- Sudamérica · CONMEBOL — Libertadores 2026, clubes de grupos <https://gol.conmebol.com/libertadores/es/news/sorteo-de-la-fase-de-grupos-de-la-conmebol-libertadores-2026-fecha-horario-clasificados> · Sudamericana 2026, clubes de grupos <https://gol.conmebol.com/sudamericana/es/news/sorteo-conmebol-sudamericana-2026-como-estan-conformados-los-bolilleros> · Sudamericana 2026, fase preliminar <https://gol.conmebol.com/sudamericana/es/news/asi-se-jugara-la-fase-preliminar-2026> · Manual Libertadores 2026 <https://cdn.conmebol.com/wp-content/uploads/2025/12/CL-2026-Manual-de-Clubes-ESP-Feb26.pdf> — Cargar preliminares de Libertadores desde el fixture de la edición. Para clubes sin participación continental, recorrer las ligas oficiales de las diez asociaciones y contrastar con una base global.
+- Europa · UEFA — Champions League <https://www.uefa.com/uefachampionsleague/clubs/> · Europa League <https://www.uefa.com/uefaeuropaleague/clubs/> · Conference League <https://www.uefa.com/uefaconferenceleague/clubs/> · Reglamento de la fase liga 2026/27 <https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-17-Match-system-league-phase-Online?contentId=z80npkZwtB5MkmwVqnk6XA> — Incluir las rondas de clasificación. Estas páginas pueden cambiar de edición, así que registrar la temporada observada. Para ligas nacionales, usar OpenFootball donde haya cobertura o el fixture de cada asociación.
+- África · CAF — CAF Champions League 2026/27, sorteo de grupos <https://www.cafonline.com/caf-champions-league/news/zamalek-mc-alger-and-tunisian-rivals-collide-as-totalenergies-caf-champions-league-group-stage-draw-delivers-blockbuster-clashes> · CAF Confederation Cup 2026/27, sorteo de grupos <https://www.cafonline.com/caf-confederation-cup/news/totalenergies-caf-confederation-cup-202627-group-stage-draw-produces-exciting-encounters/> — Buscar las rondas preliminares de CAF y las ligas por asociación. Los sorteos de grupos cubren esa fase.
+- Asia · AFC — AFC 2026/27, listado de clubes licenciados <https://assets.the-afc.com/downloads/club-licensing/List-of-Licensed-Clubs---AFC-Club-Competitions-2026-27.pdf> · AFC Champions League Two <https://www.the-afc.com/en/club/afc_champions_league_two.html/news/afc-champions-league-two-202627%E2%84%A2-acltwo-set-knockout-stage-draw> — El PDF sirve para identificar candidatos de Elite, Champions League Two y Challenge League. Confirmar elegibilidad y participación efectiva como datos separados mediante sorteos o fixtures. Tomar la confederación de la asociación deportiva, incluidos casos como Australia.
+- Oceanía · OFC — OFC Champions League 2026, sorteo <https://www.oceaniafootball.com/draw-confirmed-for-ofc-mens-champions-league-2026/> · OFC Pro League <https://www.oceaniafootball.com/ofc-pro-league/> — Completar con las ligas locales por asociación y conservar la temporada. La OFC Pro League y la OFC Champions League son competiciones distintas.
+- Norte, Centroamérica y Caribe · Concacaf — Concacaf Champions Cup 2026 <https://www.concacaf.com/competitions/champions-cup/news/2026-concacaf-champions-cup-5-things-you-need-to-know> — Incluir para el Derbi de las Américas y el Mundial. Ampliar por país y, según la edición, con las copas de Centroamérica y Caribe.
+- Torneos FIFA — Mundial de Clubes 2025, grupos oficiales <https://www.fifa.com/en/tournaments/mens/club-world-cup/usa-2025/articles/teams-dates-venue-groups-draw-matches-tickets> · Intercontinental 2026, calendario <https://www.fifa.com/es/tournaments/mens/intercontinentalcup/2026/articles/calendario-fixture-copa-intercontinental-2026> · Intercontinental 2026, resultados por ronda <https://media.fifa.com/es/tournaments/mens/fic2026/news/el-paris-saint-germain-revalida-el-titulo-de-la-copa-intercontinental-de-la-fifa-tm-en-catar> — Conservar por separado la edición y el criterio de clasificación. Usar el Mundial 2025 como torneo histórico o de prueba. Resolver la Intercontinental de la carrera con los campeones continentales de esa partida.
+
+DATOS MASIVOS Y ESCUDOS
+
+- Directorio de asociaciones FIFA <https://inside.fifa.com/associations> — Índice por confederación para llegar al sitio federativo de cada país. Buscar allí la liga, el fixture y el conjunto de participantes de cada edición.
+- OpenFootball Clubs <https://github.com/openfootball/clubs> · OpenFootball JSON <https://github.com/openfootball/football.json> — Datos abiertos para importar clubes, alias y, en las ligas cubiertas, fixtures y resultados. Comprobar la cobertura por liga y temporada.
+- Soccerway <https://www.soccerway.com/world/> — Consulta manual para localizar ligas, clubes y temporadas, y contrastar datos cuando la federación publica de forma dispersa.
+- API-Football, cobertura <https://www.api-football.com/coverage/> · Documentación <https://www.api-football.com/documentation_v3> — Alternativa si se decide usar una API. Comprobar la liga y la temporada en el listado, consultar equipos por liga/temporada y guardar los IDs externos. Revisar el plan y las condiciones de reutilización antes de automatizar la carga o incrustar logos.
+- Wikidata <https://www.wikidata.org/wiki/Wikidata:Data_access/en> · Propiedad de logo P154 <https://www.wikidata.org/wiki/Property:P154> · Reutilización de Wikimedia Commons <https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia/en> — IDs enlazables, datos y candidatos para escudos. Cuando haya un archivo de Commons, revisar su ficha y registrar autor, licencia y atribución cuando corresponda.
+- Fútbol Interior <https://futbolinterior.com.ar/> · Football Logos por país <https://football-logos.cc/all/> · Bibliotecario del Fútbol <https://www.bibliotecariodelfutbol.com/> — Referencias visuales para identificar escudos. Buscar por club y localidad y confirmar la variante y época. Registrar la fuente del escudo por separado; si falta un archivo disponible para el juego, mostrar iniciales.
+
+INSTRUCCIONES DE IMPORTACIÓN PARA CLAUDE
+
+1. Leer los tres CSV y mostrar en una pantalla de cobertura sus conteos de origen. Importar el directorio de afiliación como afiliaciones, el listado del Regional como inscripciones 2026 y el del Mundial como inscripciones 2025 con grupo.
+2. Crear un ID interno por club. Guardar asociación deportiva, confederación, localidad, provincia, nombre y alias. Registrar IDs externos por proveedor. Usar coincidencias de asociación, localidad y nombre para proponer fusiones y revisar homónimos, nombres incompletos y reemplazos antes de confirmar. Mantener separados los clubes de ciudades distintas aunque se llamen igual.
+3. Mantener las afiliaciones, inscripciones por competición, ligas de origen, reglas de cupos y escudos en registros separados, con fuente y fecha. Guardar temporada o edición en cada inscripción. Conservar la afiliación como pendiente cuando la evidencia disponible solo acredita participación.
+4. Completar los torneos argentinos de 2026 desde sus fuentes oficiales. Para los clubes que solo juegan en una liga local, permitir alta manual y catálogo provincial. Marcar como incompleta cualquier provincia o división sin relevamiento.
+5. Completar primero los participantes internacionales de los torneos que se van a jugar. Para generar ediciones futuras, simular las ligas incluidas y permitir importar o cargar clasificados reales del resto. Una selección manual o simulada se guarda como tal. Usar los 32 del Mundial 2025 para una edición histórica, sin trasladar sus cupos a otra.
+6. Mostrar cobertura por país, división, torneo y edición. Diferenciar listo, parcial y pendiente. Validar totales con las fuentes, vigilar inscripciones duplicadas y comprobar que el catálogo admita clubes con nombre repetido y escudos aún pendientes.
