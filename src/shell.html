@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Rosca Nostra</title>
 <link rel="icon" type="image/png" href="@@FAVICON@@">
-<meta name="claude:search" content="Juego de fútbol argentino para celular y computadora en tres modos: presidente de un club real que sube desde el Regional Amateur hasta la Liga Profesional, presidente de AFA que cambia reglas, copas y divisiones entre temporadas, o las dos cosas a la vez. Pirámide con los dos caminos de ascenso, fixture, tablas, copas internacionales, minijuego de ataques y atajadas, mapa de clubes por provincia y departamento. Estilo manager de fútbol celeste y blanco.">
+<meta name="claude:search" content="Juego de fútbol argentino para celular y computadora en tres modos: presidente de un club real que sube desde el Regional Amateur hasta la Liga Profesional, presidente de AFA que cambia reglas, copas y divisiones entre temporadas, o las dos cosas a la vez. Pirámide con los dos caminos de ascenso, fixture, tablas, copas internacionales, minijuego de ataques y atajadas, mapa de clubes por provincia y departamento. Estilo de fileteado porteño: letras doradas, volutas de colores sobre negro y cintas celestes y blancas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sky:#4fb3e8;--skyd:#2f8fc6;--ink:light-dark(#10223a,#e8f1fa);--bg:light-dark(#ffffff,#0b1726);--card:light-dark(#f2f8fd,#12243b);--line:light-dark(#d6e6f2,#24405f);--mut:light-dark(#4d6178,#9db3c9);--org:#ff7a1a;--up:light-dark(#d9f2e3,#123d2a);--red:light-dark(#fde2e0,#4a1d1b);--blu:light-dark(#dff0fb,#153553);--grass:#2f9e5b;--yel:light-dark(#fff1bf,#4a3c0e);--map0:light-dark(#e9e4da,#2a3442)}
+:root{color-scheme:light dark;--sky:#4fb3e8;--skyd:#2f8fc6;--ink:light-dark(#10223a,#e8f1fa);--bg:light-dark(#ffffff,#0b1726);--card:light-dark(#f2f8fd,#12243b);--line:light-dark(#d6e6f2,#24405f);--mut:light-dark(#4d6178,#9db3c9);--org:#d7261e;--gold:#e8b923;--negro:#141210;--crema:#f6ecd2;--up:light-dark(#d9f2e3,#123d2a);--red:light-dark(#fde2e0,#4a1d1b);--blu:light-dark(#dff0fb,#153553);--grass:#2f9e5b;--yel:light-dark(#fff1bf,#4a3c0e);--map0:light-dark(#e9e4da,#2a3442)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -52,6 +52,26 @@ details>summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;alig
 label.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}label.f>*{color:var(--ink)}
 .fl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
 @media(max-width:600px){table{font-size:13px}.hide-s{display:none}}
+/* Fileteado porteño */
+header{background:var(--negro);color:var(--crema);border-bottom:3px solid var(--gold);box-shadow:none}
+header::after{content:"";display:block;height:9px;background:linear-gradient(180deg,#6cace4 0 33%,#fff 33% 66%,#6cace4 66%)}
+.brand{font:400 27px 'Berkshire Swash',Outfit,serif;color:var(--gold);text-shadow:2px 2px 0 #b5121b,3px 3px 0 #000}
+.logo{box-shadow:0 0 0 2px var(--gold)}
+nav button{color:var(--crema)}nav button:hover{color:var(--gold)}nav button[aria-current=true]{background:var(--gold);color:var(--negro)}
+.btn.p{border:2px solid var(--gold);box-shadow:inset 0 0 0 1px #0004}
+.titulo{position:relative;background:url(@@ESQ_TL@@) left 8px top 8px/var(--e) no-repeat,url(@@ESQ_TR@@) right 8px top 8px/var(--e) no-repeat,url(@@ESQ_BL@@) left 8px bottom 8px/var(--e) no-repeat,url(@@ESQ_BR@@) right 8px bottom 8px/var(--e) no-repeat,var(--negro);--e:96px;color:var(--crema);border:3px solid var(--gold);border-radius:18px;box-shadow:inset 0 0 0 5px var(--negro),inset 0 0 0 7px #e0352b;padding:40px clamp(28px,9vw,120px);margin:4px 0 22px;justify-content:center}
+.titulo h1{font:400 clamp(34px,7vw,60px)/1.05 'Berkshire Swash',Outfit,serif;color:var(--gold);text-shadow:2px 2px 0 #b5121b,4px 4px 0 #000}
+.titulo .mut{color:#eadfc4;font-size:17px;max-width:46ch}
+.titulo .logo.xl{box-shadow:0 0 0 3px var(--gold),0 8px 20px #0008}
+.cinta{display:inline-block;margin-top:12px;padding:4px 18px;font:700 14px Outfit;color:#10223a;background:linear-gradient(180deg,#6cace4 0 22%,#fff 22% 78%,#6cace4 78%);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+#app>h2::after{content:"";display:block;width:200px;height:20px;margin-top:6px;background:url(@@FILETE@@) left center/contain no-repeat}
+.modes .mode{background:url(@@ESQ_TR@@) right 6px top 6px/46px no-repeat,var(--bg)}
+.modes .mode[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--org);background:url(@@ESQ_TR@@) right 6px top 6px/46px no-repeat,var(--card)}
+.hero{border:3px solid var(--gold);box-shadow:0 0 0 3px var(--negro)}
+footer{background:var(--negro);color:#eadfc4;text-align:center;padding:22px 16px 28px;margin-top:28px;border-top:3px solid var(--gold);font-size:14px}
+footer .fl2{height:24px;max-width:320px;margin:0 auto 8px;background:url(@@FILETE@@) center/contain no-repeat}
+footer b{font:400 22px 'Berkshire Swash',serif;color:var(--gold);text-shadow:2px 2px 0 #b5121b}
+@media(max-width:600px){.titulo{--e:58px;padding:30px 22px;flex-direction:column;text-align:center}.titulo .logo.xl{width:110px;height:110px}}
 </style>
 
 <header><div class="hd"><div class="brand"><span class="logo" aria-hidden="true"></span>La Rosca Nostra</div>
@@ -65,6 +85,7 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}label.f>*{color:var
 .big{font:800 clamp(30px,6vw,46px)/1 Outfit}
 </style>
 <main id="app"><p>Cargando…</p></main>
+<footer><div class="fl2" aria-hidden="true"></div><b>La Rosca Nostra</b><div>Del potrero a Viamonte</div></footer>
 
 <style>
 .ov{position:fixed;inset:0;background:#0b1726cc;z-index:50;display:grid;place-items:center;padding:12px}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 24"><g fill="none" stroke-linecap="round">
+<path d="M104 12H14C6 12 4 4 10 3C15 2 16 8 12 9" stroke="#e8b923" stroke-width="3"/>
+<path d="M136 12H226C234 12 236 4 230 3C225 2 224 8 228 9" stroke="#e8b923" stroke-width="3"/>
+<path d="M104 12C96 4 84 4 78 9C88 9 96 12 104 12Z" fill="#3fae5a" stroke="#0f5a2a" stroke-width="1.5"/>
+<path d="M136 12C144 4 156 4 162 9C152 9 144 12 136 12Z" fill="#3fae5a" stroke="#0f5a2a" stroke-width="1.5"/>
+<path d="M104 12C96 20 84 20 78 15C88 15 96 12 104 12Z" fill="#2f8fd0" stroke="#0b3f66" stroke-width="1.5"/>
+<path d="M136 12C144 20 156 20 162 15C152 15 144 12 136 12Z" fill="#2f8fd0" stroke="#0b3f66" stroke-width="1.5"/>
+</g><circle cx="113" cy="12" r="5" fill="#e0352b"/><circle cx="127" cy="12" r="5" fill="#e0352b"/><circle cx="120" cy="5" r="5" fill="#e0352b"/><circle cx="120" cy="19" r="5" fill="#e0352b"/><circle cx="120" cy="12" r="5.5" fill="#b5121b"/><circle cx="120" cy="12" r="2.6" fill="#ffd23f"/>
+<g fill="#e8b923"><circle cx="40" cy="12" r="0"/><circle cx="60" cy="16.5" r="1.8"/><circle cx="180" cy="16.5" r="1.8"/><circle cx="48" cy="16.5" r="1.4"/><circle cx="192" cy="16.5" r="1.4"/></g></svg>

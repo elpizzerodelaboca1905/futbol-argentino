@@ -105,7 +105,7 @@ function vClub() {
   const fd = f.div && E.divOf(scn, f.div);
   return `
   ${s ? `<div class="card row" style="margin-bottom:12px">${s.club ? crest(s.club, 40) : afaCrest(40)}<div style="flex:1"><b>Partida en curso:</b> ${s.club ? esc(cn(s.club)) + ' · ' : ''}temporada ${s.season} ${modeTag(modeOf(s))}</div><button class="btn p" data-a="go" data-v="car">Continuar</button></div>` : ''}
-  <div class="titulo"><span class="logo xl" role="img" aria-label="Escudo de La Rosca Nostra: un sillón de presidente con el sol de mayo"></span><div><h1>La Rosca Nostra</h1><p class="mut">Del potrero a Viamonte. Elegí tu club, ganá votos y cambiá el fútbol argentino.</p></div></div>
+  <div class="titulo"><span class="logo xl" role="img" aria-label="Escudo de La Rosca Nostra: un sillón de presidente con el sol de mayo"></span><div><h1>La Rosca Nostra</h1><p class="mut">Elegí tu club, ganá votos y cambiá el fútbol argentino.</p><span class="cinta">Del potrero a Viamonte</span></div></div>
   <h2>¿Cómo querés jugar?</h2>
   <div class="grid g3 modes">${Object.entries(MODES).map(([k, m]) => `<button class="mode" data-a="mode" data-v="${k}" aria-pressed="${ST.mode === k}"><span class="ic" aria-hidden="true">${m.icon}</span><b>${esc(m.name)}</b><span class="mut">${esc(m.desc)}</span></button>`).join('')}</div>
   ${ST.mode === 'afa' ? vAfaStart(scns, scn) : `
