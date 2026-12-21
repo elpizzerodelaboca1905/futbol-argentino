@@ -446,7 +446,7 @@ var E = (function () {
 
   function downTarget(w, d, cid) {
     const dn = d.rules.down || {};
-    if (dn.mode === 'liga') return '_liga';
+    if (dn.mode === 'liga') { const ls = (club(cid) || {}).ligas || [], t = w.divs.find(x => x.liga != null && x.id !== d.id && ls.includes(x.liga)); return t ? t.id : '_liga'; }
     if (dn.mode === 'afil') return afilOf(cid) === 'directa' ? dn.directa : dn.indirecta;
     if (dn.mode === 'geo') { const ts = (dn.to || []).map(id => divOf(w, id)).filter(Boolean); const g = geoOf(club(cid)); const hit = geoPick(ts, g); return hit ? hit.id : (ts.sort((a, b) => clubsOf(w, a.id).length - clubsOf(w, b.id).length)[0] || {}).id || null; }
     if (dn.mode === 'region') {
@@ -881,11 +881,22 @@ var E = (function () {
   }
 
   /* ---------- Temporada ---------- */
-  function newCareer(scn, clubId) {
-    const _s = newCareer0(scn, clubId); promInit(_s); return _s;
+  // Liga local jugable: división debajo del Regional de su región; el campeón sube al Regional y el último del Regional vuelve a su liga
+  function ligaOps(w, L) {
+    const id = 'liga_' + U.slug(String(L.key)); if (divOf(w, id)) return [];
+    const reg = w.divs.find(d => d.regionKey === L.region && d.rules.up && /^r_/.test(d.id)) || w.divs.find(d => /^r_/.test(d.id));
+    const ops = [{ op: 'div_add', div: { id, name: L.name, level: (reg ? reg.level : 6) + 1, ligaRegion: L.region, liga: L.key, note: 'Liga local. El campeón juega el ' + (reg ? reg.name : 'Regional Amateur') + ' la temporada siguiente.', src: 'fi_ligas',
+      fmt: { groups: 1, rounds: L.clubs.length < 8 ? 4 : 2 }, rules: { up: reg ? reg.id : null, asc: 1, ascMode: 'tabla', red: { n: 0, legs: 1 }, prom: { n: 0, legs: 2 }, desc: 0, descZona: false, down: { mode: 'fijo', to: null } } } },
+      { op: 'club_in', div: id, clubs: L.clubs }];
+    if (reg) ops.push({ op: 'div_set', id: reg.id, patch: { rules: { desc: Math.max(reg.rules.desc || 0, 1), down: { mode: 'liga' } } } });
+    return ops;
   }
-  function newCareer0(scn, clubId) {
+  function newCareer(scn, clubId, ops) {
+    const _s = newCareer0(scn, clubId, ops); promInit(_s); return _s;
+  }
+  function newCareer0(scn, clubId, ops) {
     const save = { v: 1, seed: Math.floor(Math.random() * 1e6), scenario: scn.id, scenarioName: scn.name, club: clubId, start: scn.season, season: scn.season, world: U.clone({ divs: scn.divs, comps: scn.comps, crosses: scn.crosses, regs: scn.regs, sched: scn.sched || {} }), eds: {}, pendIn: {}, champs: {}, ext: {}, coef: {}, res: {}, hon: [], hist: {}, queue: [], manualQual: {}, log: [] };
+    (ops || []).forEach(o => applyOp(save.world, o, save));
     save.ext = {}; Object.entries(DB.hist.ext || {}).forEach(([k, v]) => { save.ext[k] = {}; Object.entries(v).forEach(([y, n]) => { save.ext[k][y] = U.slug(n); }); });
     Object.entries(DB.hist.comp || {}).forEach(([k, v]) => { save.champs[k] = {}; Object.entries(v).forEach(([y, n]) => { save.champs[k][y] = { c: U.slug(n) }; }); });
     buildSeason(save);
@@ -1193,6 +1204,6 @@ var E = (function () {
   }
   function nextEdition(c, season) { let y = Math.max(season, c.first); while ((y - c.first) % (c.every || 1)) y++; return y; }
   function init(db) { DB = db; }
-  return { vote, voteApply, aprInit, aprGlobal, confianza, voters, planSize, cancelPlan, flows, promTable, parejas, relegated, U, init, previewCtx, nextEdition, buildCatalog, baseScenario, templates, initials, colorsFor, roundRobin, table, combinedRank, divRanking, clubsOf, divOf, compOf, rulesText, applyOp, opLabel, validateWorld, validateComp, inflow, resolveSlots, createEdition, confirmEdition, replaceEntrant, edMatches, newCareer, buildSeason, collect, playFecha, endSeason, needsPens, findTie, tieAgg, userDiv, ladder, restructure, geoOf, zoneOf, meritOrder, planDivId, divColumn, afilOf, CAMINOS, calendar, coefSum, extChamp, active, simScore, simPens, regroup, autoGroups, REG_IDS, downTarget, compName, candidates };
+  return { ligaOps, vote, voteApply, aprInit, aprGlobal, confianza, voters, planSize, cancelPlan, flows, promTable, parejas, relegated, U, init, previewCtx, nextEdition, buildCatalog, baseScenario, templates, initials, colorsFor, roundRobin, table, combinedRank, divRanking, clubsOf, divOf, compOf, rulesText, applyOp, opLabel, validateWorld, validateComp, inflow, resolveSlots, createEdition, confirmEdition, replaceEntrant, edMatches, newCareer, buildSeason, collect, playFecha, endSeason, needsPens, findTie, tieAgg, userDiv, ladder, restructure, geoOf, zoneOf, meritOrder, planDivId, divColumn, afilOf, CAMINOS, calendar, coefSum, extChamp, active, simScore, simPens, regroup, autoGroups, REG_IDS, downTarget, compName, candidates };
 })();
 if (typeof module !== 'undefined') module.exports = { E, DATA };

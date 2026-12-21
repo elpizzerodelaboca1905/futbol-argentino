@@ -4,7 +4,7 @@
   "scripts": {
     "build": "python3 build.py",
     "datos": "python3 scripts/gen.py && python3 scripts/gen2.py && python3 scripts/gen3.py && python3 build.py",
-    "test": "node tests/test1.js && node tests/test2.js && node tests/test3.js && node tests/test4.js && node tests/test5.js && node tests/test6.js && node tests/test7.js",
+    "test": "node tests/test1.js && node tests/test2.js && node tests/test3.js && node tests/test4.js && node tests/test5.js && node tests/test6.js && node tests/test7.js && node tests/test8.js",
     "test:mapa": "node tests/smoke-mapa.js && node tests/smoke-modos.js",
     "dev": "npx --yes serve site"
   },

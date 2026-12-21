@@ -110,7 +110,7 @@ function vClub() {
   <div class="grid g3 modes">${Object.entries(MODES).map(([k, m]) => `<button class="mode" data-a="mode" data-v="${k}" aria-pressed="${ST.mode === k}"><span class="ic" aria-hidden="true">${m.icon}</span><b>${esc(m.name)}</b><span class="mut">${esc(m.desc)}</span></button>`).join('')}</div>
   ${ST.mode === 'afa' ? vAfaStart(scns, scn) : `
   <h2 style="margin-top:20px">Elegí tu club y llevalo a Primera</h2>
-  <p class="mut">Cualquier club real de 2026, de la Liga Profesional al Regional Amateur. Arrancás en su división y subís escalón por escalón.${ST.mode === 'chiqui' ? ' Y como también presidís la AFA, entre temporadas podés cambiar las reglas.' : ''}</p>
+  <p class="mut">Cualquier club real de 2026: de la Liga Profesional al Regional Amateur, y también los de las ligas locales. Arrancás en su división y subís escalón por escalón.${ST.mode === 'chiqui' ? ' Y como también presidís la AFA, entre temporadas podés cambiar las reglas.' : ''}</p>
   <div class="row" style="margin:12px 0"><input id="q" type="search" data-i="q" value="${esc(f.q)}" placeholder="Buscá tu club o tu ciudad (ej: Laboulaye)" aria-label="Buscar club o ciudad" style="flex:1;min-width:220px">${Object.keys(scns).length > 1 ? `<label class="f">Escenario<select data-c="scn">${Object.values(scns).map(x => opt(x.id, x.name, ST.scn)).join('')}</select></label>` : ''}</div>
   <div id="clist">${listing ? clubList(scn, idx) : pyramid(scn)}</div>
   <details class="card" style="margin-top:12px"${f.prov || f.reg ? ' open' : ''}><summary>Más filtros</summary><div class="fl" style="margin-top:8px">
@@ -118,7 +118,12 @@ function vClub() {
     <label class="f">Región<select data-c="freg">${opt('', 'Todas', f.reg)}${opts(['AMBA'].concat(DATA.REGIONS), f.reg)}</select></label>
     ${Object.keys(scns).length > 1 ? '' : `<label class="f">Escenario<select data-c="scn">${Object.values(scns).map(x => opt(x.id, x.name, ST.scn)).join('')}</select></label>`}
   </div></details>
-  ${ST.pick ? `<div class="card pickbar">${crest(ST.pick, 48)}<div style="flex:1;min-width:0"><b>${esc(cn(ST.pick))}</b><div class="mut">${esc((idx[ST.pick] || {}).name || '')}</div>${ladderHtml(scn, ST.pick)}</div><button class="btn p" data-a="start">${P.save && ST.confirmNew ? 'Sí, reemplazar la partida actual' : 'Empezar carrera'}</button></div>` : ''}`}`;
+  ${ST.pick ? `<div class="card pickbar">${crest(ST.pick, 48)}<div style="flex:1;min-width:0"><b>${esc(cn(ST.pick))}</b><div class="mut">${esc((idx[ST.pick] || {}).name || '')}</div>${idx[ST.pick] ? ladderHtml(scn, ST.pick) : ligaPick(scn, ST.pick)}</div><button class="btn p" data-a="start">${P.save && ST.confirmNew ? 'Sí, reemplazar la partida actual' : 'Empezar carrera'}</button></div>` : ''}`}`;
+}
+function ligaPick(scn, id) {
+  const L = ligaOf(scn, id); if (!L) return '';
+  const reg = scn.divs.find(d => d.regionKey === L.region) || {};
+  return `<div class="ladder"><div class="mut"><b>Camino del interior</b> · arrancás en tu liga, con ${L.clubs.length} clubes</div><ol><li class="here">${esc(L.name)}</li><li>${esc(reg.regionKey ? 'Regional · ' + reg.regionKey : 'Regional Amateur')}</li><li>Federal A</li><li>Primera Nacional</li><li>Liga Profesional</li></ol></div>`;
 }
 function vAfaStart(scns, scn) {
   return `<h2 style="margin-top:20px">Asumí la presidencia de AFA</h2>
@@ -130,10 +135,34 @@ function vAfaStart(scns, scn) {
 function clubList(scn, idx) {
   const f = ST.f, q = U.slug(f.q), fd = f.div && E.divOf(scn, f.div);
   if (!f.q && !f.div && !f.prov && !f.reg) return pyramid(scn);
-  const list = Object.keys(idx).map(id => DB.clubs[id]).filter(c => c && (!q || U.slug(c.name).includes(q) || U.slug(c.city).includes(q)) && (!f.prov || c.prov === f.prov) && (!f.div || idx[c.id].id === f.div) && (!f.reg || c.region === f.reg))
+  const ok = c => (!f.prov || c.prov === f.prov) && (!f.reg || c.region === f.reg);
+  const list = Object.keys(idx).map(id => DB.clubs[id]).filter(c => c && hits(c, q) === 2 && ok(c) && (!f.div || idx[c.id].id === f.div))
     .sort((a, b) => idx[a.id].level - idx[b.id].level || a.name.localeCompare(b.name));
+  let loc = '';
+  if (q && !f.div) {
+    if (!LOCAL || LOCAL === 'cargando') loc = '<p class="mut">Buscando también en las ligas locales…</p>';
+    else if (LOCAL.ok) {
+      const pool = Object.values(DB.clubs).filter(c => c.local && !idx[c.id] && ok(c)), full = pool.filter(c => hits(c, q) === 2), near = full.length || list.length ? [] : pool.filter(c => hits(c, q) === 1);
+      const show = (full.length ? full : near).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 60);
+      if (show.length) loc = `<h3 style="margin:18px 0 4px">${full.length ? 'En ligas locales' : '¿Quisiste decir alguno de estos?'}</h3><p class="mut">Todavía no juegan torneos de AFA. Arrancás en tu liga: si salís campeón, jugás el Regional Amateur y de ahí para arriba.</p>
+      <div class="grid g3">${show.map(c => `<button class="club" data-a="pick" data-id="${esc(c.id)}" aria-pressed="${ST.pick === c.id}">${crest(c.id, 40)}<span style="min-width:0"><b class="cl" style="display:block">${esc(c.name)}</b><span class="mut cl" style="display:block">${esc(c.city || 'Ciudad pendiente')}${c.prov ? ', ' + esc(c.prov) : ''}</span><span class="tag y">Liga local</span><span class="mut cl" style="display:block;font-size:12px">${esc(c.liga || '')}</span></span></button>`).join('')}</div>${full.length > 60 ? `<p class="mut">Y ${full.length - 60} más: escribí algo más preciso.</p>` : ''}`;
+    }
+  }
   const title = fd ? `<h3 style="margin:0">${esc(fd.name)}</h3><div class="mut">${E.rulesText(scn, fd).map(esc).join(' · ')}</div>` : '';
-  return `<div class="row" style="margin-bottom:8px"><button class="btn sm" data-a="pyrBack">← Volver a la pirámide</button><div style="flex:1">${title}</div><span class="mut">${list.length} clubes</span></div><div class="grid g3">${list.map(c => `<button class="club" data-a="pick" data-id="${esc(c.id)}" aria-pressed="${ST.pick === c.id}">${crest(c.id, 40)}<span style="min-width:0"><b class="cl" style="display:block">${esc(c.name)}</b><span class="mut cl" style="display:block">${esc(c.city || 'Ciudad pendiente')}${c.prov ? ', ' + esc(c.prov) : ''}</span><span class="tag">${esc(idx[c.id].name)}</span>${c.liga ? `<span class="mut cl" style="display:block;font-size:12px">${esc(c.liga)}</span>` : ''}</span></button>`).join('') || '<p>No encontramos clubes con esos filtros.</p>'}</div>`;
+  return `<div class="row" style="margin-bottom:8px"><button class="btn sm" data-a="pyrBack">← Volver a la pirámide</button><div style="flex:1">${title}</div><span class="mut">${list.length ? list.length + " clubes" : ""}</span></div>${!list.length && loc ? '' : `<div class="grid g3">${list.map(c => `<button class="club" data-a="pick" data-id="${esc(c.id)}" aria-pressed="${ST.pick === c.id}">${crest(c.id, 40)}<span style="min-width:0"><b class="cl" style="display:block">${esc(c.name)}</b><span class="mut cl" style="display:block">${esc(c.city || 'Ciudad pendiente')}${c.prov ? ', ' + esc(c.prov) : ''}</span><span class="tag">${esc(idx[c.id].name)}</span>${c.liga ? `<span class="mut cl" style="display:block;font-size:12px">${esc(c.liga)}</span>` : ''}</span></button>`).join('') || '<p>No encontramos clubes de AFA ni del Regional con esos filtros.</p>'}</div>`}${loc}`;
+}
+// 2: todas las palabras de la búsqueda aparecen; 1: todas menos una (al menos dos); 0: no
+function hits(c, q) {
+  if (!q) return 2; const t = U.slug([c.name, c.short, c.city, c.liga, (c.alias || []).join(' ')].join(' ')), ws = q.split('-').filter(w => w.length > 1);
+  if (!ws.length) return 2; const n = ws.filter(w => t.includes(w)).length;
+  return n === ws.length ? 2 : ws.length >= 3 && n >= ws.length - 1 ? 1 : 0;
+}
+// Liga local del club elegido: la primera que tenga y sus clubes que no juegan torneos de AFA
+function ligaOf(scn, id) {
+  const c = DB.clubs[id]; if (!c || !c.local || !(c.ligas || []).length) return null;
+  const k = c.ligas[0], inW = new Set([].concat(...scn.divs.map(d => E.clubsOf(scn, d.id))));
+  const clubs = (LIGM[k] || []).map(x => DB.clubs[x]).filter(x => x && !inW.has(x.id));
+  return { key: k, name: (LIGL[k] || [])[1] || 'Liga local', region: c.region, clubs };
 }
 
 /* ---------- 2. Carrera ---------- */
@@ -910,7 +939,9 @@ const A = {
     if (P.save && !ST.confirmNew) { ST.confirmNew = true; render(); return; }
     const scn = allScns()[ST.scn] || BASE;
     if (ST.mode !== 'afa' && !ST.pick) return;
-    DB.hist = hist(); P.save = E.newCareer(scn, ST.mode === 'afa' ? null : ST.pick); P.save.mode = ST.mode;
+    const L = ST.mode !== 'afa' && !clubIndex(scn)[ST.pick] ? ligaOf(scn, ST.pick) : null;
+    if (L) L.clubs.forEach(c => { P.clubs[c.id] = c; });
+    DB.hist = hist(); P.save = E.newCareer(scn, ST.mode === 'afa' ? null : ST.pick, L ? E.ligaOps(scn, L) : null); P.save.mode = ST.mode;
     Object.entries(P.manual.qual).forEach(([c, v]) => { P.save.manualQual[c] = Object.assign({}, v); });
     ST.view = 'car'; ST.sub = 'fecha'; ST.last = null; ST.pick = null; ST.confirmNew = false; persist(); render(); scrollTo(0, 0);
   },
