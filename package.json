@@ -1,5 +1,5 @@
 {
-  "name": "futbol-argentino-2026",
+  "name": "la-rosca-nostra",
   "private": true,
   "scripts": {
     "build": "python3 build.py",

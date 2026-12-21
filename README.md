@@ -1,4 +1,4 @@
-# Fútbol Argentino 2026
+# La Rosca Nostra
 
 1. Instalá Node.js 18 o más nuevo y Python 3.
 2. Descomprimí esta carpeta, abrí una terminal adentro y corré `npm install`.

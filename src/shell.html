@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fútbol Argentino 2026</title>
+<title>La Rosca Nostra</title>
+<link rel="icon" type="image/png" href="@@FAVICON@@">
 <meta name="claude:search" content="Juego de fútbol argentino para celular y computadora en tres modos: presidente de un club real que sube desde el Regional Amateur hasta la Liga Profesional, presidente de AFA que cambia reglas, copas y divisiones entre temporadas, o las dos cosas a la vez. Pirámide con los dos caminos de ascenso, fixture, tablas, copas internacionales, minijuego de ataques y atajadas, mapa de clubes por provincia y departamento. Estilo manager de fútbol celeste y blanco.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,6 +30,9 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 header{background:var(--sky);color:#0b2236;position:sticky;top:0;z-index:20;border-bottom:4px solid #fff;box-shadow:0 2px 0 var(--skyd)}
 .hd{max-width:1240px;margin:auto;display:flex;gap:12px;align-items:center;padding:8px 16px;flex-wrap:wrap}
 .brand{font:800 20px Outfit;display:flex;gap:8px;align-items:center;margin-right:auto}
+.logo{display:inline-block;width:38px;height:38px;flex:none;border-radius:9px;background:#020a3d url(@@LOGO@@) center/cover;box-shadow:0 0 0 2px #fff}
+.logo.xl{width:132px;height:132px;border-radius:22px;box-shadow:0 6px 18px #0004}
+.titulo{display:flex;gap:18px;align-items:center;margin:4px 0 18px}.titulo h1{font:800 clamp(30px,6vw,46px)/1 Outfit;margin:0}.titulo p{margin:6px 0 0;font-size:17px}
 .sun{width:26px;height:26px;border-radius:50%;background:#f6b40e;box-shadow:0 0 0 3px #fff}
 nav{display:flex;gap:4px;flex-wrap:wrap}nav button{border:0;background:transparent;font:600 15px Outfit;padding:10px 12px;border-radius:9px;min-height:44px;color:#0b2236}nav button[aria-current=true]{background:#fff}
 main{max-width:1240px;margin:auto;padding:16px}
@@ -50,7 +54,7 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}label.f>*{color:var
 @media(max-width:600px){table{font-size:13px}.hide-s{display:none}}
 </style>
 
-<header><div class="hd"><div class="brand"><span class="sun" aria-hidden="true"></span>Fútbol Argentino 2026</div>
+<header><div class="hd"><div class="brand"><span class="logo" aria-hidden="true"></span>La Rosca Nostra</div>
 <nav id="nav"><button data-a="go" data-v="club">Inicio</button><button data-a="go" data-v="car">Partida</button><button data-a="go" data-v="map">Mapa</button><button data-a="go" data-v="ed">Reglas y copas</button><button data-a="go" data-v="db">Base de datos</button></nav></div></header>
 
 <style>

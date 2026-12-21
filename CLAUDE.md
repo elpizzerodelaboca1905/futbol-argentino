@@ -1,4 +1,4 @@
-# Fútbol Argentino 2026
+# La Rosca Nostra
 
 Juego de carrera de fútbol argentino en una sola página web (HTML + JS sin frameworks), en español argentino.
 
