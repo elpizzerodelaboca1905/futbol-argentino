@@ -1,7 +1,7 @@
 """Arma site/index.html a partir de src/. Uso: python3 build.py"""
 s=open('src/shell.html').read()
 s=s.replace('<script>/*@@DATA@@*/</script>','<script>/*@@DATA@@*/</script>\n<script>/*@@DATA2@@*/</script>')
-for k,f in [('DATA2','data2.js'),('DATA','data.js'),('ENGINE','engine.js'),('UI','ui.js')]:
+for k,f in [('DATA2','data2.js'),('DATA','data.js'),('ENGINE','engine.js'),('UI','ui.js'),('MINI','mini.js')]:  # mini.js va adentro del bloque de ui.js
     s=s.replace('/*@@%s@@*/'%k, open('src/'+f).read().replace('</script','<\\/script'),1)
 import base64
 for k,f,t in [('LOGO','img/logo.webp','webp'),('FAVICON','img/favicon.png','png')]:

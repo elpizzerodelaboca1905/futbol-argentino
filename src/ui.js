@@ -335,11 +335,11 @@ function mgNext() {
   if (MG.i >= MG.q.length) { $('#ov').innerHTML = ''; finishFecha(MG.res); return; }
   const x = MG.q[MG.i], s = P.save, home = x.m.h === s.club;
   MG.cur = { x, home, me: s.club, op: home ? x.m.a : x.m.h, my: 0, th: 0, t: 0, ph: 'juego', A: [], D: [], pm: [], po: [], busy: false, msg: '', ball: null, kp: 1 };
-  mgDraw();
+  miniBegin();
 }
 const pr = (a, b) => Math.max(0.28, Math.min(0.8, 0.5 + (DB.clubs[a].r - DB.clubs[b].r) / 60));
 function mgShot(z) {
-  const c = MG.cur; if (c.busy || c.ph === 'fin') return;
+  const c = MG.cur; if (c.g || c.busy || c.ph === 'fin') return;
   c.busy = true;
   const att = c.ph === 'pen' ? c.pm.length <= c.po.length : c.t % 2 === 0;
   let goal;
@@ -384,6 +384,7 @@ function mgDraw(anim) {
     </div>
     <p style="text-align:center;font:600 17px Outfit;margin:10px 0">${instr}</p>
     <div class="row" style="justify-content:center">${c.ph === 'fin' ? `<button class="btn p" data-a="mgNext">Continuar</button>` : `<button class="btn" data-a="mgAuto">Simular el resto</button>`}</div>
+    ${c.ph === 'juego' ? mgPicker('pen') : ''}
   </div></div>`;
 }
 
@@ -950,7 +951,7 @@ const A = {
   simNext() { const s = P.save; runSim(() => E.collect(s, true).some(x => x.m.h === s.club || x.m.a === s.club)); },
   simAll() { runSim(); },
   endSeason() { const y = P.save.season, mv = E.endSeason(P.save); ST.last = { type: 'season', y, moves: mv }; ST.sub = 'fecha'; ST.cup = null; persist(); render(); },
-  mgShot(d) { mgShot(+d.z); }, mgAuto() { mgAuto(); }, mgNext() { MG.i++; mgNext(); },
+  mgShot(d) { mgShot(+d.z); }, mgAuto() { mgAuto(); }, mgNext() { miniStop(); MG.i++; mgNext(); },
   cupOpen(d) { ST.cup = d.id; ST.sub = 'copas'; render(); },
   cupConfirm(d) { E.confirmEdition(P.save, P.save.eds[d.id]); persist(); render(); },
   edOpen() { ST.view = 'ed'; ST.ed = null; render(); },
@@ -1130,5 +1131,6 @@ document.addEventListener('change', e => { const t = e.target; if (t.dataset && 
 document.addEventListener('input', e => { const t = e.target; if (t.dataset && t.dataset.i && I[t.dataset.i]) I[t.dataset.i](t); });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('path[data-a]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); return; } if (e.key === 'Enter' && e.target.id === 'mapq') { A.mapSearch(); return; } if (!MG.cur || !$('#ov').innerHTML) return; const k = { ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2 }[e.key]; if (k != null) { e.preventDefault(); mgShot(k); } });
 addEventListener('claude:export', e => { if (P.save && e.detail && e.detail.setRows) { const s = P.save, d = E.userDiv(s); if (d && s.lg[d.id]) e.detail.setRows('#app table', E.divRanking(s, d.id).rank.map((r, i) => ({ Pos: i + 1, Club: cn(r.id), Pts: r.pts, DG: r.dg }))); } });
+/*@@MINI@@*/
 window.claude && window.claude.hot && window.claude.hot.ready ? window.claude.hot.ready(start) : start((window.claude && window.claude.hot && window.claude.hot.data) || {});
 }
